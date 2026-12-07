@@ -499,7 +499,7 @@ Pass `-p:AdbTarget="-s <device serial>"` when more than one device is attached; 
 The repository has two plain .NET Android applications, with no CodeBrix code at all, that isolate one question - can this workstation build, deploy, attach to and step through a .NET Android application:
 
 - [samples/SimpleDebugApp_API_36](https://github.com/ellisnet/CodeBrix.Android/tree/main/samples/SimpleDebugApp_API_36) - `net10.0-android36.1`, the target framework CodeBrix.Android uses
-- [samples/SimpleDebugApp_API_37](https://github.com/ellisnet/CodeBrix.Android/tree/main/samples/SimpleDebugApp_API_37) - `net11.0-android37.0`, which needs the .NET 11 SDK
+- [samples/SimpleDebugApp_API_37](https://github.com/ellisnet/CodeBrix.Android/tree/main/samples/SimpleDebugApp_API_37) - `net11.0-android37.1`, which needs the .NET 11 SDK
 
 Each has five buttons, one debugger scenario each: a plain breakpoint, stepping into a computation, an `await` continuation, a worker thread, and a first-chance exception. Run one of them first on a freshly set-up machine; when it debugs, a CodeBrix.Android application will too.
 

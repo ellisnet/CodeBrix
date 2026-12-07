@@ -6,12 +6,13 @@
 library does in a line, the packages it produces and its license, and links to the library's own
 page - where you will find its capabilities, its first working example and its pitfalls. Most of
 these libraries are usable from any .NET 10 application as well as from a CodeBrix.Platform
-application; where one also has a CodeBrix.Platform add-in that wraps it in a XAML element, the
-pairing is listed at the end of this page.
+application or a CodeBrix.WebPlatform backend; where one also has a CodeBrix.Platform add-in that
+wraps it in a XAML element, the pairing is listed at the end of this page. The CodeBrix.WebPlatform
+web application framework and its add-ins have a group of their own.
 
 ## Choosing a package family
 
-The family has three parts, and which one you need depends on the kind of application you are
+The family has four parts, and which one you need depends on the kind of application you are
 building.
 
 | What you are building | What to reference |
@@ -21,6 +22,7 @@ building.
 | A native WinUI 3 / Windows App SDK application | The `CodeBrix.Platform.WinUI.*` toolkit family |
 | A WPF application | [`CodeBrix.Platform.WPF.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.Platform.WPF.ApacheLicenseForever) |
 | A .NET MAUI application | [`CodeBrix.Platform.Mobile.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.Platform.Mobile.ApacheLicenseForever) |
+| A web application with a C#/.NET backend and a Rust frontend compiled to WebAssembly, with no Node.js | The CodeBrix.WebPlatform family: the backend references [`CodeBrix.WebPlatform.Backend.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Backend.ApacheLicenseForever), the build program references [`CodeBrix.WebPlatform.FrontendBuilder.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.FrontendBuilder.ApacheLicenseForever) and the host-tools package of its build machine, and the frontend add-ins listed [below](#web-applications-codebrixwebplatform) are registered in the build program - see [Build a CodeBrix.WebPlatform web application](../webplatform/README.md) |
 | Any .NET 10 application that needs a specific capability | The matching library from the catalog below - these are UI-framework-agnostic |
 
 Two rules govern the first five rows:
@@ -140,6 +142,25 @@ One Android package per CodeBrix.Platform add-in, referenced from the Android ta
 Every one of these is Apache 2.0, and every package of one release depends on the others of that release at exactly the same version. [Android and Googlebooks](../platform/15-android.md#add-ins-on-android) maps each one to its CodeBrix.Platform counterpart.
 
 </details>
+
+## Web applications (CodeBrix.WebPlatform)
+
+CodeBrix.WebPlatform is C#/.NET on the backend and Rust compiled to WebAssembly on the frontend,
+with as little JavaScript as possible, and it is explicitly designed to be a no-Node.js framework.
+The frontend add-ins bring their Rust crates to the frontend as crate bundles that the application's
+build program registers; the build add-ins reach every build program through the platform's own
+dependencies. [Build a CodeBrix.WebPlatform web application](../webplatform/README.md) is the guide.
+
+| Library | What it is | Packages | License |
+| --- | --- | --- | --- |
+| [CodeBrix.WebPlatform](CodeBrix.WebPlatform.md) | The web application platform: a C#/.NET backend of REST controllers and SignalR hubs on ASP.NET Core, Rust frontends compiled to WebAssembly that call it through client code generated from the backend on every build, and a .NET build program that checks the machine and builds the site | [`CodeBrix.WebPlatform.Core.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Core.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.Backend.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Backend.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.BackendMapper.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.BackendMapper.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.FrontendBuilder.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.FrontendBuilder.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.FrontendBuilder.LinuxX64.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.FrontendBuilder.LinuxX64.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.FrontendBuilder.LinuxArm64.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.FrontendBuilder.LinuxArm64.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.FrontendBuilder.WindowsX64.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.FrontendBuilder.WindowsX64.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.FrontendBuilder.MacOSArm64.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.FrontendBuilder.MacOSArm64.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.FrontendBuilder.MacOSX64.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.FrontendBuilder.MacOSX64.ApacheLicenseForever) | Apache 2.0 |
+| [CodeBrix.WebPlatform.WebGpu](CodeBrix.WebPlatform.WebGpu.md) | WebGPU in the browser frontend: the GPU canvas with its layers, clock, input and text; 2D and 3D graphics with glTF models, lights, shadows and water; and real-time 2D animation with SVG documents, Lottie animations and painterly strokes | [`CodeBrix.WebPlatform.WebGpu.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.WebGpu.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.WebGpu.Graphics.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.WebGpu.Graphics.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.WebGpu.Animation.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.WebGpu.Animation.ApacheLicenseForever) | Apache 2.0 |
+| [CodeBrix.WebPlatform.GameEngine](CodeBrix.WebPlatform.GameEngine.md) | A 2D and 2.5D game engine with built-in game controller support for the browser frontend, and a CardsAndDice package with cards, decks, piles, dice and an animated tabletop, its artwork served by the backend in one line | [`CodeBrix.WebPlatform.GameEngine.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.GameEngine.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.GameEngine.CardsAndDice.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.GameEngine.CardsAndDice.ApacheLicenseForever) | Apache 2.0 |
+| [CodeBrix.WebPlatform.Audio](CodeBrix.WebPlatform.Audio.md) | Plays pre-recorded MP3, WAV, FLAC and Ogg/Vorbis sound in the browser frontend, tightly in step with the graphics: effects at exact times, streamed tracks, mixing, positional sound and analysis | [`CodeBrix.WebPlatform.Audio.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Audio.ApacheLicenseForever) | Apache 2.0 |
+| [CodeBrix.WebPlatform.Plotter](CodeBrix.WebPlatform.Plotter.md) | Draws charts, graphs and plots through WebGPU in the browser frontend, from a model of axes, series, annotations and legends, with pan, zoom, a tracker, live data and PNG and SVG export | [`CodeBrix.WebPlatform.Plotter.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Plotter.ApacheLicenseForever) | Apache 2.0 |
+| [CodeBrix.WebPlatform.Styling](CodeBrix.WebPlatform.Styling.md) | The prebuilt standalone Tailwind CSS program, one package per build machine, so a build needs no Tailwind installed and no Node.js | [`CodeBrix.WebPlatform.Styling.Tailwind4.LinuxX64.MitLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Styling.Tailwind4.LinuxX64.MitLicenseForever)<br>[`CodeBrix.WebPlatform.Styling.Tailwind4.LinuxArm64.MitLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Styling.Tailwind4.LinuxArm64.MitLicenseForever)<br>[`CodeBrix.WebPlatform.Styling.Tailwind4.MacOSX64.MitLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Styling.Tailwind4.MacOSX64.MitLicenseForever)<br>[`CodeBrix.WebPlatform.Styling.Tailwind4.MacOSArm64.MitLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Styling.Tailwind4.MacOSArm64.MitLicenseForever)<br>[`CodeBrix.WebPlatform.Styling.Tailwind4.WindowsX64.MitLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Styling.Tailwind4.WindowsX64.MitLicenseForever)<br>[`CodeBrix.WebPlatform.Styling.Tailwind4.Sources`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Styling.Tailwind4.Sources) | MIT for the five platform packages; the Sources package carries the source archives under their own licenses |
+| [CodeBrix.WebPlatform.WasmShrink](CodeBrix.WebPlatform.WasmShrink.md) | The `wasm-opt` WebAssembly size optimizer for every supported build machine, with a small .NET library that finds it and runs it, so a build shrinks its WebAssembly with nothing installed | [`CodeBrix.WebPlatform.WasmShrink.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.WasmShrink.ApacheLicenseForever) | Apache 2.0 |
+| [CodeBrix.WebPlatform.PlayTest](CodeBrix.WebPlatform.PlayTest.md) | User-level tests of CodeBrix.WebPlatform applications, written in C# with xUnit v3, driving a real installed Chrome, Edge or Firefox with locators, auto-waiting actions and retrying assertions, with no Node.js | [`CodeBrix.WebPlatform.PlayTest.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.PlayTest.ApacheLicenseForever) | Apache 2.0 |
 
 ## Fonts
 
@@ -277,6 +298,7 @@ add-in when the capability belongs on a page, and the library directly when it d
 **Where to go next**
 
 - [Build a CodeBrix.Platform application](../platform/README.md) - the curriculum that puts these libraries to work
+- [Build a CodeBrix.WebPlatform web application](../webplatform/README.md) - the web curriculum and its add-ins
 - [Add-ins](../platform/08-add-ins.md) - every add-in at a glance, with what each one adds to a page
 - [Repository directory](../repo-directory.md) - each repository's source, tests, samples and documents
 - [Licensing](../licensing.md) - the license families and what the package-ID suffix guarantees

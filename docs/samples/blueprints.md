@@ -4,7 +4,7 @@
 
 **A blueprint is a how-to mined from a working application: it says when you want the thing, gives the code, and names the application and the files the code came from.** Nothing in a blueprint is invented - every code block comes from a file in the repository it was mined from, so you can open the real thing and read the rest of it.
 
-Each sample repository carries its own blueprints, and so does CodeBrix.Audio.MusicGeneration. This page is the way in: pick the task you are trying to do, follow the link, and land on the recipe.
+Each sample repository carries its own blueprints, and so do CodeBrix.Audio.MusicGeneration and the CodeBrix.WebPlatform repositories. This page is the way in: pick the task you are trying to do, follow the link, and land on the recipe.
 
 ## What a blueprint looks like
 
@@ -25,8 +25,16 @@ The blueprints are written in the shape the applications use, and it is worth kn
 | CodeBrix.Samples.Gpl2 | [BLUEPRINTS.md](https://github.com/ellisnet/CodeBrix.Samples.Gpl2/blob/main/BLUEPRINTS.md) | Doom.Brix and Wolfenstein.Brix |
 | CodeBrix.Samples.Gpl3 | [BLUEPRINTS.md](https://github.com/ellisnet/CodeBrix.Samples.Gpl3/blob/main/BLUEPRINTS.md) | Fresco.Brix |
 | CodeBrix.Audio.MusicGeneration | [BLUEPRINTS-GeneratingMusic.md](https://github.com/ellisnet/CodeBrix.Audio.MusicGeneration/blob/main/BLUEPRINTS-GeneratingMusic.md) | No sample application: every code block is a whole C# file, written and compiled for the recipe |
+| CodeBrix.WebPlatform | [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-Index.md) and one file per topic | WorkSite, ApplicationSplitter and SoundAndPicture, with patterns for subjects no sample demonstrates |
+| CodeBrix.WebPlatform.WebGpu | [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-Index.md) and one file per topic | GraphicsDemo |
+| CodeBrix.WebPlatform.Audio | [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/BLUEPRINTS-Index.md) and one file per topic | AudioDemo |
+| CodeBrix.WebPlatform.GameEngine | [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/BLUEPRINTS-Index.md) and one file per topic | GameEngineDemo, BrixInvaders, CardsAndDiceDemo and GoddessTempleDiscovery |
+| CodeBrix.WebPlatform.Plotter | [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-Index.md) and one file per topic | PlotterDemo |
+| CodeBrix.WebPlatform.PlayTest | [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/BLUEPRINTS-Index.md) and one file per topic | ControlGallery and its browser tests |
+| CodeBrix.WebPlatform.Styling | [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Styling/blob/main/BLUEPRINTS-Index.md) - a pointer file | No sample application: it names the CodeBrix.WebPlatform files that hold the Styling recipes |
+| CodeBrix.WebPlatform.WasmShrink | [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WasmShrink/blob/main/BLUEPRINTS-Index.md) - a pointer file | No sample application: it names the CodeBrix.WebPlatform files that hold the WasmShrink recipes |
 
-The applications behind them are described in [Samples](README.md).
+The applications behind them are described in [Samples](README.md). The web application blueprints are listed in [their own section](#web-application-blueprints) below.
 
 ## I want to
 
@@ -849,11 +857,174 @@ File: [BLUEPRINTS-GeneratingMusic.md](https://github.com/ellisnet/CodeBrix.Audio
 - [Render a piece of any length](https://github.com/ellisnet/CodeBrix.Audio.MusicGeneration/blob/main/BLUEPRINTS-GeneratingMusic.md#render-a-piece-of-any-length) - A long, varied piece of a known length: the score for a video, a set of background tracks, a theme you will loop.
 - [Play the rendered piece later through a session](https://github.com/ellisnet/CodeBrix.Audio.MusicGeneration/blob/main/BLUEPRINTS-GeneratingMusic.md#play-the-rendered-piece-later-through-a-session) - Play a piece rendered ahead of time through the same instrument library, voicing rules and session the live music uses.
 
+## Web application blueprints
+
+Every CodeBrix.WebPlatform repository with a sample application carries blueprint files drawn from it: a `BLUEPRINTS-Index.md` that lists the files, the conventions their code blocks follow and every recipe by title, and one `BLUEPRINTS-<Topic>.md` per topic. The recipes teach a web application - a C#/.NET backend, a .NET build program and Rust frontends compiled to WebAssembly, with no Node.js - rather than a XAML application, so they follow three conventions instead of two:
+
+- A code block introduced by a `// From` comment (`# From` or `<!-- From -->` in files with another comment form) is verbatim from the file it names.
+- A block introduced by `// Adapted from` was trimmed or recast, and the file it names is the original.
+- A block introduced by `// Pattern` shows a technique no application in the repository demonstrates. It is illustrative, keeps the platform's real types and calls, and names no source file.
+
+The `AGENT-README.txt` of the package that owns an API is the authority for names and behavior; the blueprints are the authority for how an application is put together. Every chapter of [Build a CodeBrix.WebPlatform web application](../webplatform/README.md) links the files that hold the variations of what it teaches, and [17 - Reference applications](../webplatform/17-reference-applications.md) names the files drawn from each sample.
+
+### CodeBrix.WebPlatform
+
+Drawn from WorkSite, ApplicationSplitter and SoundAndPicture; a few blocks come from a sample of another CodeBrix.WebPlatform repository and name it. The Styling and WasmShrink add-ins have their recipes here. Library page: [CodeBrix.WebPlatform](../libraries/CodeBrix.WebPlatform.md).
+
+- [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-Index.md) - Where to start: the conventions, the list of files and every recipe by title.
+- [BLUEPRINTS-AppStructureAndStartup.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-AppStructureAndStartup.md) - What an application is made of and how it starts: the backend's two platform calls in order, and a frontend's `main.rs` with the one set-up call.
+- [BLUEPRINTS-ProjectLayoutAndBuild.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-ProjectLayoutAndBuild.md) - The layout on disk and the build program: the solution, the project files, `Cargo.toml`, `Dioxus.toml` and `index.html`, the machine check, materialize and the development server.
+- [BLUEPRINTS-BackendContractAndClient.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-BackendContractAndClient.md) - The REST contract from both ends: attributes that declare everything, the request marker, the generated Rust client, the standard error body and validation.
+- [BLUEPRINTS-EndpointKinds-RequestsAndAnswers.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-EndpointKinds-RequestsAndAnswers.md) - A catalog of the kinds of REST action - reads, queries, route values, create, replace, patch and delete, file answers - and what the generated client makes of each.
+- [BLUEPRINTS-EndpointKinds-ModelsAndTypeMapping.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-EndpointKinds-ModelsAndTypeMapping.md) - The classes that cross the wire and how each .NET type arrives in Rust.
+- [BLUEPRINTS-LiveUpdates-HubsAndClients.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-LiveUpdates-HubsAndClients.md) - SignalR hubs from the declaration to the page: the generated hub client, connecting, session start and end, calls and their errors, and a fake hub for tests.
+- [BLUEPRINTS-LiveUpdates-MessagesGroupsAndStreams.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-LiveUpdates-MessagesGroupsAndStreams.md) - What travels over a hub: pushes to everyone, one user, one session or a group, streams with Cancel, and change notices relayed through Redis.
+- [BLUEPRINTS-FilesAndFileSources.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-FilesAndFileSources.md) - Assets, fonts, an assets library, compact binary answers, file sources with access rules, and compressed JSON answers.
+- [BLUEPRINTS-BackendGeneratedDocuments.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-BackendGeneratedDocuments.md) - Files the backend builds from one user's data: CSV, zip archives, PDF reports and Excel workbooks, downloaded by the page.
+- [BLUEPRINTS-RoutingAndNavigation.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-RoutingAndNavigation.md) - The route enum and layouts, not-found pages, query strings, and links within and between applications.
+- [BLUEPRINTS-StateAndDataFlow.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-StateAndDataFlow.md) - Global signals, resources through the generated client with loading, failed, empty and full states, memos, context and state across lazily loaded pieces.
+- [BLUEPRINTS-ComponentsAndForms.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-ComponentsAndForms.md) - Page frames, cards, badges, icons, toasts, modals, accessible forms and charts drawn in markup under a strict Content-Security-Policy.
+- [BLUEPRINTS-ListsFiltersAndDashboards.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-ListsFiltersAndDashboards.md) - Filters, pagers, cards on a phone and tables on a wider screen, row actions, dialogs and a dashboard from one summary request.
+- [BLUEPRINTS-StylingAndTheming.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-StylingAndTheming.md) - Styling with the packaged Tailwind: `tailwind.css`, class names the scanner can see, the application's own typeface, themes and a design system shared by several frontends.
+- [BLUEPRINTS-BrowserInterop.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-BrowserInterop.md) - Reaching the browser from Rust without JavaScript of the application's own: the shared crate's helpers, timers, animation frames, visibility and full screen.
+- [BLUEPRINTS-BackendDataAndServices.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-BackendDataAndServices.md) - The .NET libraries behind the API: a wire library, a data library, settings checked at start-up and small services.
+- [BLUEPRINTS-PostgreSqlDataAccess.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-PostgreSqlDataAccess.md) - PostgreSQL through CodeBrix.PostgresClient: one data source, repositories scoped to the signed-in user, server errors by SQLSTATE, and a versioned schema.
+- [BLUEPRINTS-RedisCaching.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-RedisCaching.md) - A Redis cache through CodeBrix.Redis in front of the database: a decorator on the repository, one hash per user, expiry and invalidation.
+- [BLUEPRINTS-SecurityAndAuth.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-SecurityAndAuth.md) - Sign-in, sessions and sign-out, rotated refresh tokens, rate limits, records scoped to their user, the request marker and the Content-Security-Policy.
+- [BLUEPRINTS-Testing-ProjectsAndAssertions.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-Testing-ProjectsAndAssertions.md) - Test projects with xUnit v3 and SilverAssertions on Microsoft.Testing.Platform, naming, and what each sample tests.
+- [BLUEPRINTS-Testing-EndpointsSecurityAndHubs.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-Testing-EndpointsSecurityAndHubs.md) - Testing the backend through its real pipeline: endpoints, the served frontend, sign-in, cookies, headers, rate limits, hubs and a test clock.
+- [BLUEPRINTS-Testing-DatabaseContainers.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-Testing-DatabaseContainers.md) - Tests against a real PostgreSQL server started and removed through CodeBrix.Docker, failing rather than skipping without Docker.
+- [BLUEPRINTS-Testing-MockingBasics.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-Testing-MockingBasics.md) - Unit tests with CodeBrix.TestMocks in a project that needs no Docker.
+- [BLUEPRINTS-Testing-ControllersHubsAndSeams.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-Testing-ControllersHubsAndSeams.md) - Unit tests of controllers, hubs and senders built with `new`, with seams for time, randomness and the signed-in user.
+- [BLUEPRINTS-Testing-DocumentsCachesAndContent.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-Testing-DocumentsCachesAndContent.md) - Testing generated files, private downloads, a Redis cache, embedded content, theme tokens and what a page downloads.
+- [BLUEPRINTS-Testing-BuildProgramAndFrontend.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-Testing-BuildProgramAndFrontend.md) - Testing the build program, native cargo tests of a frontend's pure code, and in-page self-tests switched on from the address.
+- [BLUEPRINTS-Testing-FrontendNativeAndInPage.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-Testing-FrontendNativeAndInPage.md) - Testing a frontend's subtle Rust code natively and making its pictures repeatable.
+- [BLUEPRINTS-SplittingIntoSeveralApplications.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-SplittingIntoSeveralApplications.md) - Several frontend applications behind one backend: listing them once, base paths, one generated client, moving between them and shared code.
+- [BLUEPRINTS-CodeSplittingAndLazyLoading.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-CodeSplittingAndLazyLoading.md) - One application cut into a main file and pieces downloaded when first needed: the two switches, a piece per route, splitting by hand and heavy engines behind a loader.
+- [BLUEPRINTS-LazyLoadingStatesAndPreloading.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-LazyLoadingStatesAndPreloading.md) - What a split application shows while pieces are on the way, what happens when one does not arrive, and pieces downloaded ahead of need.
+- [BLUEPRINTS-DeploymentAndSize.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-DeploymentAndSize.md) - The release profile, shrinking through the WasmShrink add-in, the size report, download budgets, cache headers and the notices a site serves.
+- [BLUEPRINTS-DockerDeployment.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-DockerDeployment.md) - Running an application in Docker as WorkSite does: one command from a fresh clone to HTTPS, secrets, the image, Compose with a private database, and upgrades.
+- [BLUEPRINTS-GpuInContentPages.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-GpuInContentPages.md) - GPU pictures inside pages that are mostly text, with a panel where WebGPU is missing.
+- [BLUEPRINTS-SoundAndPictureInStep.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-SoundAndPictureInStep.md) - Pictures and sound kept in step through the platform's shared timeline: one clock, one transport, cued sounds and a visualizer.
+- [BLUEPRINTS-Building3DApplications.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-Building3DApplications.md) - The structure of a data-driven real-time 3D application on the WebGpu add-in.
+- [BLUEPRINTS-AnimationPlayersAndFilms.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-AnimationPlayersAndFilms.md) - Long animations drawn by the Animation crate, and the player that shows them.
+- [BLUEPRINTS-DeveloperTools.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-DeveloperTools.md) - Generators and tools kept beside an application, outside its solution.
+- [BLUEPRINTS-NotYetCovered.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-NotYetCovered.md) - The topics no sample in the repository demonstrates yet. It holds no recipes.
+
+### CodeBrix.WebPlatform.WebGpu
+
+Drawn from GraphicsDemo. Library page: [CodeBrix.WebPlatform.WebGpu](../libraries/CodeBrix.WebPlatform.WebGpu.md); add-ins: [WebGpu](../webplatform/add-ins/WebGpu.md), [Graphics3D](../webplatform/add-ins/Graphics3D.md), [Animation](../webplatform/add-ins/Animation.md).
+
+- [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-Index.md) - Where to start: the conventions, the list of files and every recipe by title.
+- [BLUEPRINTS-ApplicationAndBuild.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-ApplicationAndBuild.md) - The application around the GPU code: the solution, each frontend's `Cargo.toml` and `Dioxus.toml`, the build program and the registration of the crate bundles.
+- [BLUEPRINTS-GpuSetupAndSurfaces.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-GpuSetupAndSurfaces.md) - A WebGPU device and the canvas host on the page: the message where WebGPU is missing, sizing, layers on one canvas and one clock, and switching scenes.
+- [BLUEPRINTS-DrawingAndShaders.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-DrawingAndShaders.md) - Drawing with the device yourself: raw wgpu and WGSL layers, shared uniforms, input, textured quads, sprite batches and texture atlases.
+- [BLUEPRINTS-ScenesAndModels.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-ScenesAndModels.md) - The graphics crate's scenes: lit shapes, your own meshes, cameras, and glTF models placed from a scene description.
+- [BLUEPRINTS-LightingAndEffects.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-LightingAndEffects.md) - Image-based light and skyboxes, HDR and tone mapping, lights and shadows, glow, bloom and water.
+- [BLUEPRINTS-ModelAndAssetDelivery.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-ModelAndAssetDelivery.md) - How the files a scene draws get from the backend to the page.
+- [BLUEPRINTS-Animation-SessionsLayersAndTime.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-Animation-SessionsLayersAndTime.md) - Where to start with the Animation crate: fonts from backend bytes, scenes recorded at a given time, layers and a catalog of scenes.
+- [BLUEPRINTS-Animation-FillsPathsAndEffects.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-Animation-FillsPathsAndEffects.md) - Color ramps, gradients, paths drawn on, trimmed, dashed and morphed, and shadows, glows, blurs and other GPU passes.
+- [BLUEPRINTS-Animation-TextAndCaptions.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-Animation-TextAndCaptions.md) - Text drawn by the Animation crate: alignment, tracking, variable weights, paragraphs, outlines and reveals.
+- [BLUEPRINTS-Animation-CamerasMasksAndSafeAreas.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-Animation-CamerasMasksAndSafeAreas.md) - Cameras over the layers, clipping and masking, and safe-area guides for frames that will become video.
+- [BLUEPRINTS-Animation-PicturesAndSprites.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-Animation-PicturesAndSprites.md) - Pictures in an animation: decoded pixels and PNG and JPEG files, pictures painted in code, pixel art and tracks.
+- [BLUEPRINTS-Animation-FormationsAndCombinedMotion.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-Animation-FormationsAndCombinedMotion.md) - Motion built from paths and bindings: text along a path, formations and combined bindings.
+- [BLUEPRINTS-Animation-WipesBlendsAndLooks.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-Animation-WipesBlendsAndLooks.md) - Whole renders and how they are drawn: transparent canvases, fixed-width strokes, hand-drawn lines and render-time looks and wipes.
+- [BLUEPRINTS-Animation-VectorSceneAndCoverageText.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-Animation-VectorSceneAndCoverageText.md) - The low-level door: drawing straight on the VectorScene, gradients, groups and clips, and crisp coverage text.
+- [BLUEPRINTS-Animation-SvgAndLottie.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-Animation-SvgAndLottie.md) - SVG documents and Lottie animations as session elements.
+- [BLUEPRINTS-Animation-BrushStrokesAndOwnershipMaps.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-Animation-BrushStrokesAndOwnershipMaps.md) - Brushstrokes painted on one after another, hard-edged masks and maps of which element owns each pixel.
+- [BLUEPRINTS-Animation-PaintingWithStrokeSets.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-Animation-PaintingWithStrokeSets.md) - Painting a picture with thousands of strokes in one GPU draw.
+- [BLUEPRINTS-Animation-WaterRipplesAndReflections.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-Animation-WaterRipplesAndReflections.md) - Water in the 2D crate: ripples that stay exact under seeking, stones dropped on a click, and reflections.
+- [BLUEPRINTS-NotYetCovered.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-NotYetCovered.md) - The topics GraphicsDemo does not demonstrate yet.
+
+### CodeBrix.WebPlatform.Audio
+
+Drawn from AudioDemo. Library page: [CodeBrix.WebPlatform.Audio](../libraries/CodeBrix.WebPlatform.Audio.md); add-in: [Audio](../webplatform/add-ins/Audio.md).
+
+- [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/BLUEPRINTS-Index.md) - Where to start: the conventions, the list of files and every recipe by title.
+- [BLUEPRINTS-Audio-GettingStarted.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/BLUEPRINTS-Audio-GettingStarted.md) - Everything an application with sound does once: the crate bundle, `codebrix-audio` in `Cargo.toml`, the one engine and the first user action.
+- [BLUEPRINTS-Audio-LoadingAndPlayingSounds.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/BLUEPRINTS-Audio-LoadingAndPlayingSounds.md) - Short sounds from the file on the server to the copy that is heard, on exact samples.
+- [BLUEPRINTS-Audio-MixingAndEffects.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/BLUEPRINTS-Audio-MixingAndEffects.md) - Groups, volumes, mutes, fades, cross-fades, pan and the browser's built-in effects.
+- [BLUEPRINTS-Audio-StreamingLongTracks.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/BLUEPRINTS-Audio-StreamingLongTracks.md) - Long Ogg/Vorbis tracks streamed rather than loaded, with ranged reads, seeking and loops.
+- [BLUEPRINTS-Audio-TimelineTimingAndSync.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/BLUEPRINTS-Audio-TimelineTimingAndSync.md) - The shared timeline and everything kept in step with it.
+- [BLUEPRINTS-Audio-PositionalSoundAndAnalysis.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/BLUEPRINTS-Audio-PositionalSoundAndAnalysis.md) - Sounds placed around a listener, and the waveform, spectrum, loudness and beats of what is heard.
+- [BLUEPRINTS-Audio-RawSamplesAndProcessing.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/BLUEPRINTS-Audio-RawSamplesAndProcessing.md) - Sound the application makes or changes itself.
+- [BLUEPRINTS-Audio-ServingAudioFiles.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/BLUEPRINTS-Audio-ServingAudioFiles.md) - The backend half, which knows nothing about sound: the files, entity tags and ranged actions.
+- [BLUEPRINTS-ApplicationAndBuild.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/BLUEPRINTS-ApplicationAndBuild.md) - AudioDemo apart from its sound: the solution, the build program, the backend and the minimal frontend files.
+- [BLUEPRINTS-Audio-TestingAudioInThePage.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/BLUEPRINTS-Audio-TestingAudioInThePage.md) - Checking sound where only a browser can show it: an in-page self-test with a recorder on the engine's output.
+- [BLUEPRINTS-NotYetCovered.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/BLUEPRINTS-NotYetCovered.md) - The audio topics AudioDemo does not demonstrate yet, with where each is documented.
+
+### CodeBrix.WebPlatform.GameEngine
+
+Drawn from GameEngineDemo, BrixInvaders, CardsAndDiceDemo and GoddessTempleDiscovery. Library page: [CodeBrix.WebPlatform.GameEngine](../libraries/CodeBrix.WebPlatform.GameEngine.md); add-ins: [GameEngine](../webplatform/add-ins/GameEngine.md), [CardsAndDice](../webplatform/add-ins/CardsAndDice.md).
+
+- [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/BLUEPRINTS-Index.md) - Where to start: the conventions, the list of files and every recipe by title.
+- [BLUEPRINTS-ApplicationAndBuild-BackendAssetsAndBuild.md](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/BLUEPRINTS-ApplicationAndBuild-BackendAssetsAndBuild.md) - Everything around the game that is not the game: the solution, the build program and its crate bundles, `Cargo.toml` and a backend with no controller.
+- [BLUEPRINTS-ApplicationAndBuild-PagesAndPanes.md](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/BLUEPRINTS-ApplicationAndBuild-PagesAndPanes.md) - The game as a web page: `index.html`, routes per feature group, and panes over the canvas.
+- [BLUEPRINTS-GameHostingAndLoop.md](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/BLUEPRINTS-GameHostingAndLoop.md) - Getting a game into a page and running it: the host and canvas, the configuration, the start action and the loop.
+- [BLUEPRINTS-GameRulesCratesAndState.md](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/BLUEPRINTS-GameRulesCratesAndState.md) - How a game's code is organized so most of it is tested natively: a rules crate, a browser-free game crate and a session.
+- [BLUEPRINTS-InputAndControls.md](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/BLUEPRINTS-InputAndControls.md) - Reading the player: an action map over keys, mouse, touch, gamepads and on-screen controls.
+- [BLUEPRINTS-GameGraphicsAndText.md](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/BLUEPRINTS-GameGraphicsAndText.md) - What a game puts on screen: draw lists, a letterboxed playfield, atlases, fonts from bytes and wrapped text.
+- [BLUEPRINTS-GameSoundAndMusic.md](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/BLUEPRINTS-GameSoundAndMusic.md) - Sound effects through a voice pool, bus volumes, and music streamed from the backend.
+- [BLUEPRINTS-SavesSettingsAndAssets.md](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/BLUEPRINTS-SavesSettingsAndAssets.md) - What a game loads and keeps: files through the generated file-source client, loading screens, settings and saves.
+- [BLUEPRINTS-CardsAndDice.md](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/BLUEPRINTS-CardsAndDice.md) - The CardsAndDice add-in end to end: the artwork served and fetched by catalog key, a seeded table, decks, deals, flips and dice.
+- [BLUEPRINTS-BackendGeneratedDocuments.md](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/BLUEPRINTS-BackendGeneratedDocuments.md) - A PDF the backend builds from a finished game and the page downloads.
+- [BLUEPRINTS-TestingGames-RulesAndBackendTests.md](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/BLUEPRINTS-TestingGames-RulesAndBackendTests.md) - Tests that need no browser: rules crates, determinism, whole games played on the host, and backend tests.
+- [BLUEPRINTS-TestingGames-InPageSelfTests.md](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/BLUEPRINTS-TestingGames-InPageSelfTests.md) - Tests that run in the page on the real engine: self-tests, walkthroughs and autopilots.
+- [BLUEPRINTS-NotYetCovered.md](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/BLUEPRINTS-NotYetCovered.md) - The topics no game in the repository demonstrates yet.
+
+### CodeBrix.WebPlatform.Plotter
+
+Drawn from PlotterDemo. Library page: [CodeBrix.WebPlatform.Plotter](../libraries/CodeBrix.WebPlatform.Plotter.md); add-in: [Plotter](../webplatform/add-ins/Plotter.md).
+
+- [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-Index.md) - Where to start: the conventions, the list of files and every recipe by title.
+- [BLUEPRINTS-Plotter-GettingStarted.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-Plotter-GettingStarted.md) - The set-up every plot shares: the crates, the plot fonts, `PlotCanvas` sizing and input, and a common look.
+- [BLUEPRINTS-ApplicationAndBuild.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-ApplicationAndBuild.md) - The application around the plots: the solution, the build program, and a backend that knows nothing about plots.
+- [BLUEPRINTS-Plotter-Axes.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-Plotter-Axes.md) - Every axis setting, from positions and ranges to logarithmic, category, date and time-span axes and label formats.
+- [BLUEPRINTS-Plotter-LineAreaAndScatterSeries.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-Plotter-LineAreaAndScatterSeries.md) - Lines, functions, stair steps, stems, areas, bands and scatter plots.
+- [BLUEPRINTS-Plotter-BarPieAndStatisticalSeries.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-Plotter-BarPieAndStatisticalSeries.md) - Columns and bars, pie and donut charts, box plots and histograms.
+- [BLUEPRINTS-Plotter-ColourAxesAndGridSeries.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-Plotter-ColourAxesAndGridSeries.md) - Mapping values to colors with color axes and palettes, and heat maps, contours and vector fields.
+- [BLUEPRINTS-Plotter-FinancialAndPolarPlots.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-Plotter-FinancialAndPolarPlots.md) - High/low bars and candlesticks with a volume pane, and polar plots.
+- [BLUEPRINTS-Plotter-LegendsAnnotationsAndText.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-Plotter-LegendsAnnotationsAndText.md) - Legends, annotations, math text and the hand-drawn style.
+- [BLUEPRINTS-Plotter-ShowcasesAndPlotPages.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-Plotter-ShowcasesAndPlotPages.md) - A long scrolling page of plots, and finished showcase plots that combine several features.
+- [BLUEPRINTS-Plotter-BackendDataEndToEnd.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-Plotter-BackendDataEndToEnd.md) - Plotting the backend's data: the history fetched once, then a SignalR stream in a rolling time window.
+- [BLUEPRINTS-Plotter-LiveData.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-Plotter-LiveData.md) - Plots that follow data at high rates.
+- [BLUEPRINTS-Plotter-AnimationAndInteraction.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-Plotter-AnimationAndInteraction.md) - The opt-in plot animations, and input bindings for desktop and web.
+- [BLUEPRINTS-Plotter-CustomElements.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-Plotter-CustomElements.md) - A series, an axis and an annotation written in the application against the plotter's public traits.
+- [BLUEPRINTS-Plotter-Export.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-Plotter-Export.md) - PNG files drawn on the GPU and SVG documents, offered as downloads.
+- [BLUEPRINTS-Plotter-TestingPlots.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-Plotter-TestingPlots.md) - An in-page self-test and native Rust tests of the streaming logic.
+- [BLUEPRINTS-NotYetCovered.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-NotYetCovered.md) - The plotting topics no sample demonstrates yet, with the AGENT-README section to read for each.
+
+### CodeBrix.WebPlatform.PlayTest
+
+Drawn from ControlGallery and its browser tests. Library page: [CodeBrix.WebPlatform.PlayTest](../libraries/CodeBrix.WebPlatform.PlayTest.md); guide: [PlayTest for web applications](../webplatform/playtest/README.md).
+
+- [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/BLUEPRINTS-Index.md) - Where to start: the conventions, the list of files and every recipe by title.
+- [BLUEPRINTS-PlayTest-SetupAndFixtures.md](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/BLUEPRINTS-PlayTest-SetupAndFixtures.md) - Getting browser tests off the ground: the test project, the built frontend, one fixture that hosts the backend, and a fresh page per test.
+- [BLUEPRINTS-PlayTest-LocatorsAndActions.md](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/BLUEPRINTS-PlayTest-LocatorsAndActions.md) - Opening addresses, finding elements by role, text, label and test id, acting on them and asserting.
+- [BLUEPRINTS-PlayTest-FormsKeyboardAndPointer.md](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/BLUEPRINTS-PlayTest-FormsKeyboardAndPointer.md) - Filling every kind of form control, typed text, key chords and the mouse at exact positions.
+- [BLUEPRINTS-PlayTest-DialogsFilesAndPopups.md](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/BLUEPRINTS-PlayTest-DialogsFilesAndPopups.md) - The browser's dialogs, the page's own dialog, menus and tabs, uploads, downloads and popups.
+- [BLUEPRINTS-PlayTest-NetworkAndRealTime.md](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/BLUEPRINTS-PlayTest-NetworkAndRealTime.md) - Waiting for and reading responses, routes that stub or hold back requests, and real-time connections.
+- [BLUEPRINTS-PlayTest-StateAndEnvironment.md](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/BLUEPRINTS-PlayTest-StateAndEnvironment.md) - Sign-in, stored state, cookies, viewport, color scheme, locale and permissions.
+- [BLUEPRINTS-PlayTest-CanvasAudioAndEvidence.md](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/BLUEPRINTS-PlayTest-CanvasAudioAndEvidence.md) - Canvas and WebGPU pages, sound, screenshots and failure evidence.
+- [BLUEPRINTS-PlayTest-MakingPagesTestable.md](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/BLUEPRINTS-PlayTest-MakingPagesTestable.md) - The page and backend side of browser testing: roles, accessible names, test ids, status lines and reset hooks.
+- [BLUEPRINTS-ApplicationStructure.md](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/BLUEPRINTS-ApplicationStructure.md) - The frontend under test as a whole: the root component, `Dioxus.toml` and `index.html`, browser helpers and one route enum.
+- [BLUEPRINTS-ControlsAndBrowserBehaviours.md](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/BLUEPRINTS-ControlsAndBrowserBehaviours.md) - What the gallery's pages are made of: form controls, pointer and key events, drag and drop, and ARIA widgets.
+- [BLUEPRINTS-BackendAndBuild.md](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/BLUEPRINTS-BackendAndBuild.md) - The build program and the backend around the frontend under test.
+- [BLUEPRINTS-NotYetCovered.md](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/BLUEPRINTS-NotYetCovered.md) - The testing topics ControlGallery and its tests do not demonstrate yet, with where each is documented.
+
+### CodeBrix.WebPlatform.Styling and CodeBrix.WebPlatform.WasmShrink
+
+These two build add-ins have no sample application of their own: every sample of the family is styled by the packaged Tailwind and, in a release build, shrunk by the packaged `wasm-opt`. Each repository's index is a pointer to the core repository's files.
+
+- [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Styling/blob/main/BLUEPRINTS-Index.md) - A pointer: the repository has no sample application, and the file names the CodeBrix.WebPlatform blueprint files that hold its recipes - StylingAndTheming and ProjectLayoutAndBuild.
+- [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WasmShrink/blob/main/BLUEPRINTS-Index.md) - A pointer: the repository has no sample application, and the file names the CodeBrix.WebPlatform blueprint files that hold its recipes - DeploymentAndSize, CodeSplittingAndLazyLoading and ProjectLayoutAndBuild.
+
 ---
 
 **Where to go next**
 
 - [Samples](README.md) - the applications every recipe here was mined from
+- [Build a CodeBrix.WebPlatform web application](../webplatform/README.md) - the web track the web application blueprints serve
 - [Build a CodeBrix.Platform application](../platform/README.md) - the same ground taught in order
 - [MVVM the right way](../platform/05-mvvm-the-right-way.md) - the shape the blueprints assume
 - [Add-ins](../platform/08-add-ins.md) - the elements and services the recipes reach for

@@ -35,6 +35,7 @@ Keep [12 - Troubleshooting](12-troubleshooting.md) bookmarked. Most first-run su
 **Where to go next**
 
 - [01 - What CodeBrix.Platform is](01-what-is-codebrix-platform.md) - start of the track
-- [The standalone libraries](../libraries/README.md) - the other track: libraries usable from any .NET 10 application
+- [The standalone libraries](../libraries/README.md) - the libraries track: libraries usable from any .NET 10 application
+- [Build a CodeBrix.WebPlatform web application](../webplatform/README.md) - the web track: a C#/.NET backend and Rust frontends compiled to WebAssembly
 - [Reference applications](../samples/README.md) - complete applications to read alongside the chapters
 - [CodeBrix.Platform on GitHub](https://github.com/ellisnet/CodeBrix.Platform) - source, tests and samples

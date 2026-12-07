@@ -10,6 +10,8 @@ something is actually done, open the application that does it and read the code 
 The reference applications live in three repositories, split by the license the applications land
 on. Each application folder is self-contained: it has its own solution, its own guide, its own
 attribution record, and it consumes every library as a package rather than as a project reference.
+The web application samples live inside the CodeBrix.WebPlatform repositories and have
+[a section of their own](#web-application-samples-codebrixwebplatform) below.
 
 ## The three sample repositories
 
@@ -268,6 +270,36 @@ builds the same encrypt-and-decrypt application on Microsoft's own UI frameworks
 WPF head and a .NET MAUI head, all sharing `Shared/ViewModels` and the same encryption library. It
 builds on Windows only.
 
+## Web application samples (CodeBrix.WebPlatform)
+
+The CodeBrix.WebPlatform repositories carry their own sample applications, each a whole web
+application - a C#/.NET backend, a .NET build program and one or more Rust frontends compiled to
+WebAssembly - with its own solution and its own `MAINTAINER-README.txt`, consuming the libraries as
+packages from nuget.org. Nothing under `samples/` is packed into a package. None of them uses
+Node.js or any JavaScript of its own. [17 - Reference applications](../webplatform/17-reference-applications.md)
+describes each one in full - what it demonstrates, how to run it, and which blueprint files are
+drawn from it.
+
+| Application | Repository | What it is | Source |
+| --- | --- | --- | --- |
+| WorkSite | [CodeBrix.WebPlatform](https://github.com/ellisnet/CodeBrix.WebPlatform) | A complete signed-in business application: a time tracker with a PostgreSQL database, SignalR hubs, lists, forms, a dashboard, a CSV export, backend tests and a Docker deployment | [samples/WorkSite](https://github.com/ellisnet/CodeBrix.WebPlatform/tree/main/samples/WorkSite) |
+| ApplicationSplitter | [CodeBrix.WebPlatform](https://github.com/ellisnet/CodeBrix.WebPlatform) | One backend with no database and no sign-in, and three frontend applications - one of them split into pieces that load when a page is first opened | [samples/ApplicationSplitter](https://github.com/ellisnet/CodeBrix.WebPlatform/tree/main/samples/ApplicationSplitter) |
+| SoundAndPicture | [CodeBrix.WebPlatform](https://github.com/ellisnet/CodeBrix.WebPlatform) | The graphics add-ins and the Audio add-in on one shared timeline, page by page, with a self-test | [samples/SoundAndPicture](https://github.com/ellisnet/CodeBrix.WebPlatform/tree/main/samples/SoundAndPicture) |
+| GraphicsDemo | [CodeBrix.WebPlatform.WebGpu](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu) | A scene for every area of the WebGpu, Graphics and Animation packages, in two frontend applications | [samples/GraphicsDemo](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/tree/main/samples/GraphicsDemo) |
+| AudioDemo | [CodeBrix.WebPlatform.Audio](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio) | One page per feature group of the audio engine, with no canvas, and a self-test that measures what the engine plays | [samples/AudioDemo](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/tree/main/samples/AudioDemo) |
+| GameEngineDemo | [CodeBrix.WebPlatform.GameEngine](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine) | One page and one small game per feature group of the engine, and an in-page self-test | [samples/GameEngineDemo](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/tree/main/samples/GameEngineDemo) |
+| BrixInvaders | [CodeBrix.WebPlatform.GameEngine](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine) | A complete arcade game with keyboard, gamepads, touch controls and streamed music - the browser edition of the desktop game | [samples/BrixInvaders](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/tree/main/samples/BrixInvaders) |
+| CardsAndDiceDemo | [CodeBrix.WebPlatform.GameEngine](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine) | A playable card and dice table on the CardsAndDice add-in, with an unattended walkthrough | [samples/CardsAndDiceDemo](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/tree/main/samples/CardsAndDiceDemo) |
+| GoddessTempleDiscovery | [CodeBrix.WebPlatform.GameEngine](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine) | An educational cards-and-dice board game whose backend prints a PDF Field Journal - the browser edition of the desktop game | [samples/GoddessTempleDiscovery](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/tree/main/samples/GoddessTempleDiscovery) |
+| PlotterDemo | [CodeBrix.WebPlatform.Plotter](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter) | A gallery of plots, data from the backend, live data, export, custom elements and a self-test | [samples/PlotterDemo](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/tree/main/samples/PlotterDemo) |
+| ControlGallery | [CodeBrix.WebPlatform.PlayTest](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest) | Every kind of control and interaction, and the browser tests that drive each one with PlayTest | [samples/ControlGallery](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/tree/main/samples/ControlGallery) |
+
+Every one runs from its own folder through its own build program, with
+`dotnet run --project build/<Application>.BuildFrontend -- run`. The build machine needs what
+every CodeBrix.WebPlatform application needs: the .NET SDK and Rust (rustup) with the
+`wasm32-unknown-unknown` target, plus the system linker Rust asks for. The graphics, game and chart
+samples also need a browser with WebGPU.
+
 ## Third-party notices
 
 Each application folder carries its own `THIRD-PARTY-NOTICES.txt`, and that file is the
@@ -284,5 +316,6 @@ build output, so a shipped build carries its own attribution.
 
 - [Blueprints](blueprints.md) - the task-by-task index into every recipe these applications teach
 - [Reference applications](../platform/13-reference-applications.md) - the guide chapter that walks through them
+- [Web reference applications](../webplatform/17-reference-applications.md) - the web track's chapter on the CodeBrix.WebPlatform samples
 - [Build a CodeBrix.Platform application](../platform/README.md) - the curriculum, from first page to shipped build
 - [The library catalog](../libraries/README.md) - every standalone library the samples consume

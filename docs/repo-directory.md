@@ -764,6 +764,110 @@ The curriculum for this repository is the [CodeBrix.Platform guide](platform/REA
 | **Samples and tools** | [tools/build_native_libraries](https://github.com/ellisnet/CodeBrix.VideoProcessing.OpenCV5/tree/main/tools/build_native_libraries) |
 | **This site** | [CodeBrix.VideoProcessing.OpenCV5](libraries/CodeBrix.VideoProcessing.OpenCV5.md) |
 
+### CodeBrix.WebPlatform
+
+| | |
+| --- | --- |
+| **GitHub** | [ellisnet/CodeBrix.WebPlatform](https://github.com/ellisnet/CodeBrix.WebPlatform) |
+| **Packages** | [`CodeBrix.WebPlatform.Core.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Core.ApacheLicenseForever) - the contract attributes, the standard error body and the crate-bundle registry<br>[`CodeBrix.WebPlatform.Backend.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Backend.ApacheLicenseForever) - the backend's plumbing in one services call and one pipeline call<br>[`CodeBrix.WebPlatform.BackendMapper.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.BackendMapper.ApacheLicenseForever) - build time: reads the compiled backend and writes the Rust client<br>[`CodeBrix.WebPlatform.FrontendBuilder.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.FrontendBuilder.ApacheLicenseForever) - build time: checks the machine, materializes and builds the frontends<br>[`CodeBrix.WebPlatform.FrontendBuilder.LinuxX64.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.FrontendBuilder.LinuxX64.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.FrontendBuilder.LinuxArm64.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.FrontendBuilder.LinuxArm64.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.FrontendBuilder.WindowsX64.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.FrontendBuilder.WindowsX64.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.FrontendBuilder.MacOSArm64.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.FrontendBuilder.MacOSArm64.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.FrontendBuilder.MacOSX64.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.FrontendBuilder.MacOSX64.ApacheLicenseForever) - the host-tools packages, one per build machine, with the prebuilt `dx` and `wasm-bindgen` |
+| **Documents** | [README.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/README.md) · [README-INDEX.txt](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/README-INDEX.txt) · [EXTRAS-README.txt](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/EXTRAS-README.txt) · [THIRD-PARTY-NOTICES.txt](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/THIRD-PARTY-NOTICES.txt) |
+| **AGENT-README.txt** | [AGENT-README.txt](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/AGENT-README.txt) - one file for every package of the repository |
+| **Blueprints** | [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-Index.md) and the topic files it lists · [BLUEPRINTS-NotYetCovered.md](https://github.com/ellisnet/CodeBrix.WebPlatform/blob/main/BLUEPRINTS-NotYetCovered.md) |
+| **Tests** | [tests](https://github.com/ellisnet/CodeBrix.WebPlatform/tree/main/tests) |
+| **Samples and tools** | [samples](https://github.com/ellisnet/CodeBrix.WebPlatform/tree/main/samples) · [tools](https://github.com/ellisnet/CodeBrix.WebPlatform/tree/main/tools) |
+| **This site** | [CodeBrix.WebPlatform](libraries/CodeBrix.WebPlatform.md) · [Build a CodeBrix.WebPlatform web application](webplatform/README.md) |
+
+### CodeBrix.WebPlatform.Audio
+
+| | |
+| --- | --- |
+| **GitHub** | [ellisnet/CodeBrix.WebPlatform.Audio](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio) |
+| **Packages** | [`CodeBrix.WebPlatform.Audio.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Audio.ApacheLicenseForever) |
+| **Documents** | [README.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/README.md) · [README-INDEX.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/README-INDEX.txt) · [EXTRAS-README.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/EXTRAS-README.txt) · [THIRD-PARTY-NOTICES.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/THIRD-PARTY-NOTICES.txt) |
+| **AGENT-README.txt** | [AGENT-README.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/AGENT-README.txt) |
+| **Blueprints** | [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/blob/main/BLUEPRINTS-Index.md) and the topic files it lists |
+| **Tests** | [tests](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/tree/main/tests) |
+| **Samples and tools** | [samples/AudioDemo](https://github.com/ellisnet/CodeBrix.WebPlatform.Audio/tree/main/samples/AudioDemo) |
+| **This site** | [CodeBrix.WebPlatform.Audio](libraries/CodeBrix.WebPlatform.Audio.md) · [Audio add-in](webplatform/add-ins/Audio.md) |
+
+### CodeBrix.WebPlatform.GameEngine
+
+| | |
+| --- | --- |
+| **GitHub** | [ellisnet/CodeBrix.WebPlatform.GameEngine](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine) |
+| **Packages** | [`CodeBrix.WebPlatform.GameEngine.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.GameEngine.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.GameEngine.CardsAndDice.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.GameEngine.CardsAndDice.ApacheLicenseForever) |
+| **Documents** | [README.md](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/README.md) · [README-INDEX.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/README-INDEX.txt) · [EXTRAS-README.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/EXTRAS-README.txt) · [THIRD-PARTY-NOTICES.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/THIRD-PARTY-NOTICES.txt) |
+| **AGENT-README.txt** | [AGENT-README.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/AGENT-README.txt) - the engine · [src/CodeBrix.WebPlatform.GameEngine.CardsAndDice/AGENT-README.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/src/CodeBrix.WebPlatform.GameEngine.CardsAndDice/AGENT-README.txt) - CardsAndDice |
+| **Blueprints** | [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/blob/main/BLUEPRINTS-Index.md) and the topic files it lists |
+| **Tests** | [tests](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/tree/main/tests) |
+| **Samples and tools** | [samples/GameEngineDemo](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/tree/main/samples/GameEngineDemo) · [samples/BrixInvaders](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/tree/main/samples/BrixInvaders) · [samples/CardsAndDiceDemo](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/tree/main/samples/CardsAndDiceDemo) · [samples/GoddessTempleDiscovery](https://github.com/ellisnet/CodeBrix.WebPlatform.GameEngine/tree/main/samples/GoddessTempleDiscovery) |
+| **This site** | [CodeBrix.WebPlatform.GameEngine](libraries/CodeBrix.WebPlatform.GameEngine.md) · [GameEngine add-in](webplatform/add-ins/GameEngine.md) · [CardsAndDice add-in](webplatform/add-ins/CardsAndDice.md) |
+
+### CodeBrix.WebPlatform.PlayTest
+
+| | |
+| --- | --- |
+| **GitHub** | [ellisnet/CodeBrix.WebPlatform.PlayTest](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest) |
+| **Packages** | [`CodeBrix.WebPlatform.PlayTest.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.PlayTest.ApacheLicenseForever) |
+| **Documents** | [README.md](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/README.md) · [README-INDEX.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/README-INDEX.txt) · [EXTRAS-README.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/EXTRAS-README.txt) · [THIRD-PARTY-NOTICES.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/THIRD-PARTY-NOTICES.txt) |
+| **AGENT-README.txt** | [AGENT-README.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/AGENT-README.txt) |
+| **Blueprints** | [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/blob/main/BLUEPRINTS-Index.md) and the topic files it lists |
+| **Tests** | [tests](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/tree/main/tests) |
+| **Samples and tools** | [samples/ControlGallery](https://github.com/ellisnet/CodeBrix.WebPlatform.PlayTest/tree/main/samples/ControlGallery) |
+| **This site** | [CodeBrix.WebPlatform.PlayTest](libraries/CodeBrix.WebPlatform.PlayTest.md) · [PlayTest for web applications](webplatform/playtest/README.md) |
+
+### CodeBrix.WebPlatform.Plotter
+
+| | |
+| --- | --- |
+| **GitHub** | [ellisnet/CodeBrix.WebPlatform.Plotter](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter) |
+| **Packages** | [`CodeBrix.WebPlatform.Plotter.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Plotter.ApacheLicenseForever) |
+| **Documents** | [README.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/README.md) · [README-INDEX.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/README-INDEX.txt) · [EXTRAS-README.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/EXTRAS-README.txt) · [THIRD-PARTY-NOTICES.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/THIRD-PARTY-NOTICES.txt) |
+| **AGENT-README.txt** | [AGENT-README.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/AGENT-README.txt) |
+| **Blueprints** | [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/blob/main/BLUEPRINTS-Index.md) and the topic files it lists |
+| **Tests** | [tests](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/tree/main/tests) |
+| **Samples and tools** | [samples/PlotterDemo](https://github.com/ellisnet/CodeBrix.WebPlatform.Plotter/tree/main/samples/PlotterDemo) |
+| **This site** | [CodeBrix.WebPlatform.Plotter](libraries/CodeBrix.WebPlatform.Plotter.md) · [Plotter add-in](webplatform/add-ins/Plotter.md) |
+
+### CodeBrix.WebPlatform.Styling
+
+| | |
+| --- | --- |
+| **GitHub** | [ellisnet/CodeBrix.WebPlatform.Styling](https://github.com/ellisnet/CodeBrix.WebPlatform.Styling) |
+| **Packages** | [`CodeBrix.WebPlatform.Styling.Tailwind4.LinuxX64.MitLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Styling.Tailwind4.LinuxX64.MitLicenseForever)<br>[`CodeBrix.WebPlatform.Styling.Tailwind4.LinuxArm64.MitLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Styling.Tailwind4.LinuxArm64.MitLicenseForever)<br>[`CodeBrix.WebPlatform.Styling.Tailwind4.MacOSX64.MitLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Styling.Tailwind4.MacOSX64.MitLicenseForever)<br>[`CodeBrix.WebPlatform.Styling.Tailwind4.MacOSArm64.MitLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Styling.Tailwind4.MacOSArm64.MitLicenseForever)<br>[`CodeBrix.WebPlatform.Styling.Tailwind4.WindowsX64.MitLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Styling.Tailwind4.WindowsX64.MitLicenseForever) - the standalone Tailwind program, one package per build machine<br>[`CodeBrix.WebPlatform.Styling.Tailwind4.Sources`](https://www.nuget.org/packages/CodeBrix.WebPlatform.Styling.Tailwind4.Sources) - the source of those programs, which every platform package depends on |
+| **Documents** | [README.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Styling/blob/main/README.md) · [README-INDEX.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.Styling/blob/main/README-INDEX.txt) · [EXTRAS-README.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.Styling/blob/main/EXTRAS-README.txt) · [THIRD-PARTY-NOTICES.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.Styling/blob/main/THIRD-PARTY-NOTICES.txt) |
+| **AGENT-README.txt** | [AGENT-README.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.Styling/blob/main/AGENT-README.txt) - one file for every package of the repository |
+| **Blueprints** | [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.Styling/blob/main/BLUEPRINTS-Index.md) - a pointer to the recipes in the CodeBrix.WebPlatform repository |
+| **Tests** | [tests](https://github.com/ellisnet/CodeBrix.WebPlatform.Styling/tree/main/tests) |
+| **Samples and tools** | [tools](https://github.com/ellisnet/CodeBrix.WebPlatform.Styling/tree/main/tools) |
+| **This site** | [CodeBrix.WebPlatform.Styling](libraries/CodeBrix.WebPlatform.Styling.md) · [Styling add-in](webplatform/add-ins/Styling.md) |
+
+### CodeBrix.WebPlatform.WasmShrink
+
+| | |
+| --- | --- |
+| **GitHub** | [ellisnet/CodeBrix.WebPlatform.WasmShrink](https://github.com/ellisnet/CodeBrix.WebPlatform.WasmShrink) |
+| **Packages** | [`CodeBrix.WebPlatform.WasmShrink.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.WasmShrink.ApacheLicenseForever) |
+| **Documents** | [README.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WasmShrink/blob/main/README.md) · [README-INDEX.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.WasmShrink/blob/main/README-INDEX.txt) · [EXTRAS-README.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.WasmShrink/blob/main/EXTRAS-README.txt) · [THIRD-PARTY-NOTICES.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.WasmShrink/blob/main/THIRD-PARTY-NOTICES.txt) |
+| **AGENT-README.txt** | [AGENT-README.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.WasmShrink/blob/main/AGENT-README.txt) |
+| **Blueprints** | [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WasmShrink/blob/main/BLUEPRINTS-Index.md) - a pointer to the recipes in the CodeBrix.WebPlatform repository |
+| **Tests** | [tests](https://github.com/ellisnet/CodeBrix.WebPlatform.WasmShrink/tree/main/tests) |
+| **Samples and tools** | [tools](https://github.com/ellisnet/CodeBrix.WebPlatform.WasmShrink/tree/main/tools) |
+| **This site** | [CodeBrix.WebPlatform.WasmShrink](libraries/CodeBrix.WebPlatform.WasmShrink.md) · [WasmShrink add-in](webplatform/add-ins/WasmShrink.md) |
+
+### CodeBrix.WebPlatform.WebGpu
+
+| | |
+| --- | --- |
+| **GitHub** | [ellisnet/CodeBrix.WebPlatform.WebGpu](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu) |
+| **Packages** | [`CodeBrix.WebPlatform.WebGpu.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.WebGpu.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.WebGpu.Graphics.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.WebGpu.Graphics.ApacheLicenseForever)<br>[`CodeBrix.WebPlatform.WebGpu.Animation.ApacheLicenseForever`](https://www.nuget.org/packages/CodeBrix.WebPlatform.WebGpu.Animation.ApacheLicenseForever) |
+| **Documents** | [README.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/README.md) · [README-INDEX.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/README-INDEX.txt) · [EXTRAS-README.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/EXTRAS-README.txt) · [THIRD-PARTY-NOTICES.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/THIRD-PARTY-NOTICES.txt) |
+| **AGENT-README.txt** | [AGENT-README.txt](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/AGENT-README.txt) - one file for all three packages |
+| **Blueprints** | [BLUEPRINTS-Index.md](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/blob/main/BLUEPRINTS-Index.md) and the topic files it lists |
+| **Tests** | [tests](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/tree/main/tests) |
+| **Samples and tools** | [samples/GraphicsDemo](https://github.com/ellisnet/CodeBrix.WebPlatform.WebGpu/tree/main/samples/GraphicsDemo) |
+| **This site** | [CodeBrix.WebPlatform.WebGpu](libraries/CodeBrix.WebPlatform.WebGpu.md) · [WebGpu add-in](webplatform/add-ins/WebGpu.md) · [Graphics3D add-in](webplatform/add-ins/Graphics3D.md) · [Animation add-in](webplatform/add-ins/Animation.md) |
+
 ### CodeBrix.YamlParse
 
 | | |

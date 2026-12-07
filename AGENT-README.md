@@ -2,16 +2,17 @@
 
 # CodeBrix for AI coding agents
 
-**This page is the entry point for an AI coding agent asked to build or modify a CodeBrix application.** It gives the order to read the guide in, the rules that make CodeBrix.Platform code correct, how to fetch the authoritative API reference for any library in one request, and a table of every library documented here. Read this page first, then fetch only what the task needs.
+**This page is the entry point for an AI coding agent asked to build or modify a CodeBrix application.** It gives the order to read each guide in, the rules that make CodeBrix.Platform code and CodeBrix.WebPlatform code correct, how to fetch the authoritative API reference for any library in one request, and a table of every library documented here. Read this page first, then fetch only what the task needs.
 
 ## What this repository is
 
 This repository is documentation and nothing else. It holds no code, no project files and no packages. It exists so that a human or an agent can learn the whole CodeBrix universe from one place and then go straight to the right repository, the right package and the right API guide.
 
-The universe has two halves, and a task usually lives in one of them.
+The repository has three parts, and a task usually lives in one of them.
 
 - **CodeBrix.Platform** is a cross-platform desktop UI application framework. An application is written once against the WinUI XAML API surface and runs on six platform heads across Windows, Linux and macOS. Its curriculum is [Build a CodeBrix.Platform application](docs/platform/README.md). The same application ships to Android - Googlebooks, docked phones, tablets and phones - through the CodeBrix.Android packages; see [15 - Android and Googlebooks](docs/platform/15-android.md).
-- **The standalone libraries** are ordinary .NET libraries - PDF, spreadsheets, audio, video, imaging, SVG, cryptography, SQLite, Redis, SSH, Docker, parsing, charts, testing and more. They are usable from a CodeBrix.Platform application, a console application, a service or a native WinUI, WPF or .NET MAUI application. Their catalog is [Libraries](docs/libraries/README.md).
+- **CodeBrix.WebPlatform** is a web application framework: C#/.NET on the backend and Rust compiled to WebAssembly on the frontend, with as little JavaScript as possible. An application is an ASP.NET Core backend of REST controllers and SignalR hubs, one or more Dioxus frontends that call it through client code generated from the compiled backend on every build, and a small .NET build program. Node.js is not required, not recommended and not supported as the backend - the framework is explicitly designed to be a no-Node.js framework. Its curriculum is [Build a CodeBrix.WebPlatform web application](docs/webplatform/README.md).
+- **The standalone libraries** are ordinary .NET libraries - PDF, spreadsheets, audio, video, imaging, SVG, cryptography, SQLite, Redis, SSH, Docker, parsing, charts, testing and more. They are usable from a CodeBrix.Platform application, a CodeBrix.WebPlatform backend, a console application, a service or a native WinUI, WPF or .NET MAUI application. Their catalog is [Libraries](docs/libraries/README.md).
 
 Everything requires .NET 10 or later.
 
@@ -36,6 +37,42 @@ Then, by task: [09 - Graphics, media and vision](docs/platform/09-graphics-media
 
 Two pages are worth loading before debugging anything. [12 - Troubleshooting](docs/platform/12-troubleshooting.md) lists the failures that have a known cause - blank windows, missing pickers, duplicate types, missing engines. [Blueprints](docs/samples/blueprints.md) maps a task ("show a file dialog from a view model", "run a long job with progress and cancel") onto a recipe mined from a working application, with the file it came from.
 
+## Reading order for building a CodeBrix.WebPlatform web application
+
+CodeBrix.WebPlatform is C#/.NET on the backend and Rust compiled to WebAssembly on the frontend, with as little JavaScript as possible; avoiding JavaScript in the frontend is a goal of the framework. Node.js is not required, not recommended and not supported as the backend: the framework is explicitly designed to be a no-Node.js framework. To build, the machine needs the .NET SDK and Rust (rustup) with the `wasm32-unknown-unknown` target, plus the system linker Rust asks for; `dx`, `wasm-bindgen`, the packaged Tailwind and `wasm-opt` arrive in NuGet packages, so nothing else is installed.
+
+Read in this order the first time. Each page is self-contained afterwards.
+
+| Read | Page | What you get from it |
+| --- | --- | --- |
+| 1 | [01 - What CodeBrix.WebPlatform is](docs/webplatform/01-what-is-codebrix-webplatform.md) | The three parts of an application, the packages and where each goes, the platform rules, and what the framework deliberately does not do |
+| 2 | [02 - Your first web application](docs/webplatform/02-your-first-web-application.md) | Every file of a working application, verbatim and in order - copy these rather than inventing project files, `Cargo.toml` or `index.html` |
+| 3 | [03 - Project architecture and the build program](docs/webplatform/03-project-architecture-and-the-build-program.md) | The layout on disk, the build program's steps, the platform's crates and crate bundles, and what is build output |
+| 4 | [04 - The backend contract and the generated client](docs/webplatform/04-the-backend-contract-and-the-generated-client.md) | The contract attributes, the generated Rust client and how to call it, the standard error body and validation |
+| 5 | [08 - The frontend: structure, routing and state](docs/webplatform/08-the-frontend-structure-routing-and-state.md) | `main.rs` and the one set-up call, layouts, routes, signals, context, loading data and browser interop |
+
+If the task is narrow and the application already exists, the chapters that decide whether the result is correct are [02 - Your first web application](docs/webplatform/02-your-first-web-application.md), [04 - The backend contract and the generated client](docs/webplatform/04-the-backend-contract-and-the-generated-client.md) and [08 - The frontend: structure, routing and state](docs/webplatform/08-the-frontend-structure-routing-and-state.md).
+
+Then, by task:
+
+| Task | Page |
+| --- | --- |
+| Any kind of REST action, parameter, answer or model | [05 - Endpoint kinds](docs/webplatform/05-endpoint-kinds.md) |
+| Live updates, groups, streams and per-user pushes | [06 - Live updates with SignalR](docs/webplatform/06-live-updates-with-signalr.md) |
+| Assets, file answers, downloads, and CSV, zip, PDF and Excel files built on the backend | [07 - Files, downloads and generated documents](docs/webplatform/07-files-downloads-and-generated-documents.md) |
+| Components, forms, modals, lists, accessibility, Tailwind and fonts | [09 - Components, forms and styling](docs/webplatform/09-components-forms-and-styling.md) |
+| PostgreSQL and Redis behind the API | [10 - Data with PostgreSQL and Redis](docs/webplatform/10-data-postgresql-and-redis.md) |
+| Sign-in, sessions, authorization and the Content-Security-Policy | [11 - Security and sign-in](docs/webplatform/11-security-and-sign-in.md) |
+| Backend tests, database containers, native Rust tests and in-page self-tests | [12 - Testing your web application](docs/webplatform/12-testing-your-web-application.md) |
+| Several frontend applications, code splitting and lazy loading | [13 - Splitting for size and speed](docs/webplatform/13-splitting-for-size-and-speed.md) |
+| Release builds, shrinking, size budgets and Docker deployment | [14 - Building, shrinking and deploying](docs/webplatform/14-building-shrinking-and-deploying.md) |
+| Choosing and combining the graphics, animation, game, sound and chart add-ins | [15 - Graphics, animation, games, sound and charts](docs/webplatform/15-graphics-animation-games-sound-and-charts.md) |
+| One add-in in depth | [WebGpu](docs/webplatform/add-ins/WebGpu.md), [Graphics3D](docs/webplatform/add-ins/Graphics3D.md), [Animation](docs/webplatform/add-ins/Animation.md), [GameEngine](docs/webplatform/add-ins/GameEngine.md), [CardsAndDice](docs/webplatform/add-ins/CardsAndDice.md), [Audio](docs/webplatform/add-ins/Audio.md), [Plotter](docs/webplatform/add-ins/Plotter.md), [Styling](docs/webplatform/add-ins/Styling.md), [WasmShrink](docs/webplatform/add-ins/WasmShrink.md) |
+| Browser tests written in C# | [PlayTest](docs/webplatform/playtest/README.md), then [getting started](docs/webplatform/playtest/getting-started.md), [locators, actions and assertions](docs/webplatform/playtest/locators-actions-and-assertions.md), [forms, input, dialogs and files](docs/webplatform/playtest/forms-input-dialogs-and-files.md), [network, state and environment](docs/webplatform/playtest/network-state-and-environment.md), [canvas, audio and evidence](docs/webplatform/playtest/canvas-audio-and-evidence.md) and [making pages testable](docs/webplatform/playtest/making-pages-testable.md) |
+| A whole application to copy from | [17 - Reference applications](docs/webplatform/17-reference-applications.md) |
+
+Load [16 - Troubleshooting](docs/webplatform/16-troubleshooting.md) before debugging anything: it lists the failures that have a known cause, by symptom. Each chapter also links the BLUEPRINTS file - how-to recipes drawn from the sample applications, each naming the file it came from - that holds every variation of what it teaches.
+
 ## Finding the authoritative API guide for a library
 
 Every CodeBrix package ships an `AGENT-README.txt`: a complete API reference and usage guide written for machine readers, listing types, members, signatures, the first working example, the pitfalls and the test file that demonstrates each feature area. It is the authoritative source for that library's API - ahead of any page in this repository, which summarizes it.
@@ -46,6 +83,15 @@ The same file exists in two places, and either is fine:
 - **Inside the package**, in the package root, so a restored package on disk already has it.
 
 A repository that produces more than one package carries one `AGENT-README.txt` per package - the root file covers the primary package, and the others sit beside their own project, for example `src/CodeBrix.PdfDocCreate/AGENT-README.txt`. [The repository directory](docs/repo-directory.md) lists every one of them as a direct link, including the per-add-in guides inside the CodeBrix.Platform repository.
+
+The CodeBrix.WebPlatform repositories follow the same pattern. The core repository's one root `AGENT-README.txt` covers all of its packages - Core, Backend, BackendMapper, FrontendBuilder and the five host-tools packages - and so do the root files of CodeBrix.WebPlatform.WebGpu (WebGpu, Graphics and Animation) and CodeBrix.WebPlatform.Styling (the five platform packages and the Sources package). CodeBrix.WebPlatform.GameEngine has a second one for its CardsAndDice package, at `src/CodeBrix.WebPlatform.GameEngine.CardsAndDice/AGENT-README.txt`. Each package carries its guide inside it too.
+
+For how a web application is put together, each CodeBrix.WebPlatform repository also carries **BLUEPRINTS** files at its root: `BLUEPRINTS-Index.md` lists the files, the conventions their code blocks follow and every recipe by title, and one `BLUEPRINTS-<Topic>.md` per topic holds the recipes. A block marked `// From` is verbatim from the sample file it names, `// Adapted from` was trimmed or recast from it, and `// Pattern` shows a technique no sample application demonstrates. The `AGENT-README.txt` of the package that owns an API is the authority for names and behavior; the BLUEPRINTS files are the authority for how an application is put together. CodeBrix.WebPlatform.Styling and CodeBrix.WebPlatform.WasmShrink have no sample of their own, and their `BLUEPRINTS-Index.md` points at the core repository's files. [Blueprints](docs/samples/blueprints.md#web-application-blueprints) lists every web blueprint file.
+
+```text
+https://raw.githubusercontent.com/ellisnet/CodeBrix.WebPlatform/main/AGENT-README.txt
+https://raw.githubusercontent.com/ellisnet/CodeBrix.WebPlatform/main/BLUEPRINTS-Index.md
+```
 
 Two more root files are worth knowing: `README-INDEX.txt` maps every document in a repository, and `THIRD-PARTY-NOTICES.txt` is the provenance and licensing record for the open source code the packages include.
 
@@ -124,6 +170,34 @@ A CodeBrix.Platform solution is built from three kinds of project, and the packa
 > [!IMPORTANT]
 > Do not mix the two UI-framework families in one application head. A given executable uses the CodeBrix.Platform head packages or the native WinUI, WPF and .NET MAUI toolkit packages, never both. The two families share an identical "Simple" MVVM API, so one view model can drive heads from both - see [14 - Sharing code with native frameworks](docs/platform/14-sharing-code-with-native-frameworks.md).
 
+## Rules for writing CodeBrix.WebPlatform code
+
+The generator reads the compiled backend's metadata, so whatever a backend configures at run time in `Program.cs` is invisible to it. A platform backend follows these rules; the generator enforces the ones it can see and lists every gap at once. [01 - What CodeBrix.WebPlatform is](docs/webplatform/01-what-is-codebrix-webplatform.md) is the full treatment.
+
+**The framework**
+
+- Do not use, install or add Node.js, npm or any Node.js tool, for the backend or for the build. CodeBrix.WebPlatform is explicitly designed to be a no-Node.js framework.
+- Do not add JavaScript to the frontend. The frontend is Rust; it reaches the browser through the Rust browser bindings and the shared crate's browser helpers, and the only JavaScript in the site is the glue the Rust toolchain generates.
+- Do not install Tailwind or `wasm-opt`: the platform uses only the packaged programs. Do not hand-write the frontend's API client: it is generated from the backend on every build, and everything under `src/generated/` is build output.
+
+**Which package goes where**
+
+- The backend references `CodeBrix.WebPlatform.Backend.ApacheLicenseForever`, which brings Core, and makes its two calls: `AddPlatformBackend` and `UsePlatformBackend`, with `UsePlatformBackend()` before its own `UseRouting()`.
+- The build program references `CodeBrix.WebPlatform.FrontendBuilder.ApacheLicenseForever` and the host-tools package of the machine that BUILDS the frontend, not of the server the site is deployed to. Use the same release for the backend's Backend package and the build program's FrontendBuilder and host-tools package.
+- The frontend references no NuGet package. Each frontend add-in is a package the build program references and registers with one call before `MaterializeAsync`; the frontend then names the add-in's crate in its `Cargo.toml`.
+
+**The backend contract**
+
+- JSON is camelCase on the wire, always; do not change the serializer's naming policy, and do not register an enum converter globally.
+- Attribute routing only: `[ApiController]` and `[Route]` on every controller, one HTTP method attribute and one route per action.
+- Every action is covered by `[Authorize]` or `[AllowAnonymous]`, on the action or its controller, and every hub class carries one of them. A global authorization filter or fallback policy cannot be seen and does not count.
+- Every action declares its success answer. Every error answer is an `ApiProblem` written as `application/problem+json`, except a 401 that means "not signed in" or "the session has ended", which has an empty body.
+- Declare the request marker once with `[assembly: WireRequestMarker]`, even when nothing needs sign-in; a backend with sign-in marks its one session-renewal action with `[WireSessionRefresh]`.
+- Every hub derives from `Hub<TClient>` with an interface that names each message it sends, carries `[WireHub("/path")]`, and lives below `/api/hubs`.
+
+> [!IMPORTANT]
+> Minimal-API endpoints (`app.MapGet`), Razor Pages, MVC views and gRPC are not mapped, and the generated client is Rust only. A backend action the frontend must call is an attribute-routed controller action.
+
 ## Every library page
 
 One page per library. Each page carries the library's capabilities, its first working example, its key concepts, its pitfalls, and links to its repository, its `AGENT-README.txt`, its tests and its samples. A repository that produces an add-on package alongside its main one has a page for each, and a library with a large surface has sub-pages under its own folder - [CodeBrix.Audio](docs/libraries/CodeBrix.Audio.md) and [CodeBrix.Platform.GameEngine](docs/libraries/CodeBrix.Platform.GameEngine.md) are the ones that do.
@@ -189,17 +263,26 @@ One page per library. Each page carries the library's capabilities, its first wo
 | [CodeBrix.VideoPlayback.Dav1d](docs/libraries/CodeBrix.VideoPlayback.Dav1d.md) | AV1 decoding for CodeBrix.VideoPlayback: it bundles the dav1d AV1 decoder and is wired in with one call at start-up |
 | [CodeBrix.VideoProcessing](docs/libraries/CodeBrix.VideoProcessing.md) | Analyzes, converts, transcodes and muxes media and pipes raw frames, by driving the external `ffmpeg` and `ffprobe` executables |
 | [CodeBrix.VideoProcessing.OpenCV5](docs/libraries/CodeBrix.VideoProcessing.OpenCV5.md) | A managed binding for OpenCV 5: image processing, video capture, camera calibration, object detection, machine learning and the contrib modules |
+| [CodeBrix.WebPlatform](docs/libraries/CodeBrix.WebPlatform.md) | The web application framework: a C#/.NET backend of REST controllers and SignalR hubs on ASP.NET Core, Rust frontends compiled to WebAssembly that call it through generated client code, and a .NET build program - with no Node.js |
+| [CodeBrix.WebPlatform.Audio](docs/libraries/CodeBrix.WebPlatform.Audio.md) | Plays MP3, WAV, FLAC and Ogg/Vorbis sound in the browser frontend of a CodeBrix.WebPlatform application, tightly in step with its graphics |
+| [CodeBrix.WebPlatform.GameEngine](docs/libraries/CodeBrix.WebPlatform.GameEngine.md) | A 2D and 2.5D game engine with game controller support for a CodeBrix.WebPlatform frontend, and a CardsAndDice package for cards, dice and an animated tabletop |
+| [CodeBrix.WebPlatform.PlayTest](docs/libraries/CodeBrix.WebPlatform.PlayTest.md) | User-level tests of CodeBrix.WebPlatform applications, written in C# with xUnit, driving a real installed browser with no Node.js |
+| [CodeBrix.WebPlatform.Plotter](docs/libraries/CodeBrix.WebPlatform.Plotter.md) | Charts, graphs and plots drawn through WebGPU in a CodeBrix.WebPlatform frontend, with pan, zoom, a tracker, live data and export |
+| [CodeBrix.WebPlatform.Styling](docs/libraries/CodeBrix.WebPlatform.Styling.md) | The standalone Tailwind CSS program, packaged per build machine, so a CodeBrix.WebPlatform build needs no Tailwind installed |
+| [CodeBrix.WebPlatform.WasmShrink](docs/libraries/CodeBrix.WebPlatform.WasmShrink.md) | The `wasm-opt` WebAssembly size optimizer for every supported build machine, with a small .NET library that runs it |
+| [CodeBrix.WebPlatform.WebGpu](docs/libraries/CodeBrix.WebPlatform.WebGpu.md) | WebGPU in a CodeBrix.WebPlatform frontend: the GPU canvas, 3D graphics with glTF models, lights and shadows, and real-time 2D animation with SVG and Lottie |
 | [CodeBrix.YamlParse](docs/libraries/CodeBrix.YamlParse.md) | Reads and writes YAML at three levels: object serialization, a document tree, and a constant-memory streaming scanner, parser and emitter |
 | [FreePPlus](docs/libraries/FreePPlus.md) | Reads and writes Excel `.xlsx` and `.xlsm` files through the Office Open XML format, with no Office component installed |
 | [SilverAssertions](docs/libraries/SilverAssertions.md) | States the expected outcome of a unit test as one readable, chainable expression, and throws your test framework's assertion exception |
 
-The add-in pages - the XAML elements and services these libraries appear as inside a CodeBrix.Platform application - are indexed in [08 - Add-ins](docs/platform/08-add-ins.md).
+The add-in pages - the XAML elements and services these libraries appear as inside a CodeBrix.Platform application - are indexed in [08 - Add-ins](docs/platform/08-add-ins.md). The add-ins of a CodeBrix.WebPlatform frontend are indexed in [Build a CodeBrix.WebPlatform web application](docs/webplatform/README.md#the-add-ins).
 
 ---
 
 **Where to go next**
 
 - [Build a CodeBrix.Platform application](docs/platform/README.md) - the curriculum, in the order above
-- [Blueprints](docs/samples/blueprints.md) - a task-to-recipe index over every BLUEPRINTS file - the per-topic files under CodeBrix.Samples' `BLUEPRINTS-Index.md`, the Gpl2 and Gpl3 `BLUEPRINTS.md`, and CodeBrix.Audio.MusicGeneration's `BLUEPRINTS-GeneratingMusic.md` - with the file each recipe came from
+- [Build a CodeBrix.WebPlatform web application](docs/webplatform/README.md) - the web curriculum, in the order above
+- [Blueprints](docs/samples/blueprints.md) - a task-to-recipe index over every BLUEPRINTS file - the per-topic files under CodeBrix.Samples' `BLUEPRINTS-Index.md`, the Gpl2 and Gpl3 `BLUEPRINTS.md`, CodeBrix.Audio.MusicGeneration's `BLUEPRINTS-GeneratingMusic.md`, and the blueprint files of the CodeBrix.WebPlatform repositories - with the file each recipe came from
 - [Repository directory](docs/repo-directory.md) - every repository's `AGENT-README.txt`, tests and samples as direct links
 - [Licensing](docs/licensing.md) - what the package-ID suffix guarantees and what the copyleft packages require

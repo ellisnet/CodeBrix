@@ -114,6 +114,14 @@ named in the same cell.
 | [CodeBrix.VideoPlayback.Dav1d](libraries/CodeBrix.VideoPlayback.Dav1d.md) | BSD 2-Clause |
 | [CodeBrix.VideoProcessing](libraries/CodeBrix.VideoProcessing.md) | MIT |
 | [CodeBrix.VideoProcessing.OpenCV5](libraries/CodeBrix.VideoProcessing.OpenCV5.md) | Apache 2.0, for the managed binding, the WPF bridge and every native runtime package |
+| [CodeBrix.WebPlatform](libraries/CodeBrix.WebPlatform.md) | Apache 2.0, for every package - Core, Backend, BackendMapper, FrontendBuilder and the five host-tools packages |
+| [CodeBrix.WebPlatform.Audio](libraries/CodeBrix.WebPlatform.Audio.md) | Apache 2.0 |
+| [CodeBrix.WebPlatform.GameEngine](libraries/CodeBrix.WebPlatform.GameEngine.md) | Apache 2.0, for both packages; the card and dice artwork the CardsAndDice package carries keeps the license of each set, which the package's catalog names per file |
+| [CodeBrix.WebPlatform.PlayTest](libraries/CodeBrix.WebPlatform.PlayTest.md) | Apache 2.0 |
+| [CodeBrix.WebPlatform.Plotter](libraries/CodeBrix.WebPlatform.Plotter.md) | Apache 2.0 |
+| [CodeBrix.WebPlatform.Styling](libraries/CodeBrix.WebPlatform.Styling.md) | MIT, for the five platform packages; `CodeBrix.WebPlatform.Styling.Tailwind4.Sources` carries the source archives under their own licenses, summarized in its license file |
+| [CodeBrix.WebPlatform.WasmShrink](libraries/CodeBrix.WebPlatform.WasmShrink.md) | Apache 2.0 |
+| [CodeBrix.WebPlatform.WebGpu](libraries/CodeBrix.WebPlatform.WebGpu.md) | Apache 2.0, for all three packages |
 | [CodeBrix.YamlParse](libraries/CodeBrix.YamlParse.md) | MIT |
 | [FreePPlus](libraries/FreePPlus.md) | LGPL-3.0-or-later - see [Copyleft packages](#copyleft-packages) |
 | [SilverAssertions](libraries/SilverAssertions.md) | Apache 2.0 |
